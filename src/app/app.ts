@@ -1,6 +1,6 @@
 import { Component, inject, effect } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AuthenticationResourceService } from './core/resources/authentication-resource.service';
+import { AuthenticationResource } from './core/resources/authentication-resource';
 
 @Component({
   selector: 'bwz-root',
@@ -11,7 +11,7 @@ import { AuthenticationResourceService } from './core/resources/authentication-r
 })
 export class App {
   /* example code for login:
-  authSvc = inject(AuthenticationResourceService);
+  authSvc = inject(AuthenticationResource);
   ngOnInit() {
     this.authSvc.login({ login: "bmueller", password: '$user1234'}).subscribe(confirmation => {
       console.log(confirmation);

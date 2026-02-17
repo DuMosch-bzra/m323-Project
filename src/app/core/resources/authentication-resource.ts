@@ -24,7 +24,7 @@ import { getOptions, getServerUrl } from './http-environment';
  * kann in existierende Accounts eingeloggt werden.
  */
 @Injectable({providedIn: 'root'})
-export class AuthenticationResourceService {
+export class AuthenticationResource {
 
     private http = inject(HttpClient);
 

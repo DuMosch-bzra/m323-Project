@@ -22,7 +22,7 @@ import { getOptions, getServerUrl } from './http-environment';
  * Account sowie zu fremden Accounts abgefragt werden.
  */
 @Injectable({providedIn: 'root'})
-export class AccountResourceService {
+export class AccountResource {
   private http = inject(HttpClient);
 
   /**

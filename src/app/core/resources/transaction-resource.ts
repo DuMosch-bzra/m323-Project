@@ -23,7 +23,7 @@ import { getOptions, getServerUrl } from './http-environment';
  * über die getätigten Transaktionen gemacht werden.
  */
 @Injectable({providedIn: 'root'})
-export class TransactionResourceService {
+export class TransactionResource {
 
   private http = inject(HttpClient);
 

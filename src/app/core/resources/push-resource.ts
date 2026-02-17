@@ -25,7 +25,7 @@ import { environment } from '../../../environments/environment';
  * z.B. mit dem `Live Server` gestartet werden.
  */
 @Injectable({providedIn: 'root'})
-export class PushResourceService {
+export class PushResource {
   private http = inject(HttpClient);
   private pushService = inject(SwPush);
   private subscriber: Observable<TransactionConfirmation> | null = null;
