@@ -5,9 +5,8 @@ import { AuthenticationResource } from './core/resources/authentication-resource
 @Component({
   selector: 'bwz-root',
   imports: [RouterOutlet],
-  template:
-    `<router-outlet></router-outlet>`,
-  styles: ``
+  templateUrl: 'app.html',
+  styleUrl: 'app.scss'
 })
 export class App {
   /* example code for login:
