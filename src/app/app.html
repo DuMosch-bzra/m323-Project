@@ -1,0 +1,16 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="app-header">
+  <nav class="app-nav" aria-label="Main">
+    <a class="brand" [routerLink]="isLoggedIn() ? '/dashboard' : '/login'">Bank of Rapperswil</a>
+    @if (isLoggedIn()) {
+      <button type="button" class="btn btn-light" (click)="logout()">
+        Logout {{ displayName() }}
+      </button>
+    }
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <router-outlet />
+</main>

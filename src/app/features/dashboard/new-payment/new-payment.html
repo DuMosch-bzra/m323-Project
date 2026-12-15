@@ -1,0 +1,69 @@
+<section class="card" aria-labelledby="payment-title">
+  <h2 id="payment-title">New payment</h2>
+
+  <form novalidate (submit)="onSubmit($event)">
+    <div class="form-group">
+      <label for="payment-source">From</label>
+      <input
+        id="payment-source"
+        type="text"
+        readonly
+        [value]="account().owner.bban + ' [' + (account().balance | currency: 'CHF') + ']'"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="payment-target">To (account number)</label>
+      <input
+        id="payment-target"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="0083 6001 0000 0000 2"
+        aria-describedby="payment-target-errors"
+        [attr.aria-invalid]="paymentForm.target().touched() && paymentForm.target().invalid()"
+        [formField]="paymentForm.target"
+      />
+      <bwz-field-errors
+        id="payment-target-errors"
+        [show]="paymentForm.target().touched()"
+        [errors]="paymentForm.target().errors()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="payment-amount">Amount (CHF)</label>
+      <input
+        id="payment-amount"
+        type="number"
+        step="0.05"
+        aria-describedby="payment-amount-errors"
+        [attr.aria-invalid]="paymentForm.amount().touched() && paymentForm.amount().invalid()"
+        [formField]="paymentForm.amount"
+      />
+      <bwz-field-errors
+        id="payment-amount-errors"
+        [show]="paymentForm.amount().touched()"
+        [errors]="paymentForm.amount().errors()"
+      />
+    </div>
+
+    <div role="status" class="form-alert">
+      @if (confirmation(); as result) {
+        <p class="alert alert-success">
+          Transaction to {{ result.target }} over {{ confirmedAmount() | currency: 'CHF' }} succeeded.
+          Your new balance is {{ result.newBalance | currency: 'CHF' }}.
+        </p>
+      }
+    </div>
+    <div role="alert" class="form-alert">
+      @if (errorMessage(); as message) {
+        <p class="alert alert-danger">{{ message }}</p>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="paymentForm().submitting()">
+      {{ paymentForm().submitting() ? 'Paying…' : 'Pay' }}
+    </button>
+  </form>
+</section>

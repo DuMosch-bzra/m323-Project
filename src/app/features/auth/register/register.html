@@ -1,0 +1,85 @@
+<section class="auth-card" aria-labelledby="register-title">
+  <h1 id="register-title">Register</h1>
+
+  <form novalidate (submit)="onSubmit($event)">
+    <div class="form-group">
+      <label for="register-firstname">First name</label>
+      <input
+        id="register-firstname"
+        type="text"
+        autocomplete="given-name"
+        aria-describedby="register-firstname-errors"
+        [attr.aria-invalid]="registerForm.firstname().touched() && registerForm.firstname().invalid()"
+        [formField]="registerForm.firstname"
+      />
+      <bwz-field-errors
+        id="register-firstname-errors"
+        [show]="registerForm.firstname().touched()"
+        [errors]="registerForm.firstname().errors()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="register-lastname">Last name</label>
+      <input
+        id="register-lastname"
+        type="text"
+        autocomplete="family-name"
+        aria-describedby="register-lastname-errors"
+        [attr.aria-invalid]="registerForm.lastname().touched() && registerForm.lastname().invalid()"
+        [formField]="registerForm.lastname"
+      />
+      <bwz-field-errors
+        id="register-lastname-errors"
+        [show]="registerForm.lastname().touched()"
+        [errors]="registerForm.lastname().errors()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="register-username">Username</label>
+      <input
+        id="register-username"
+        type="text"
+        autocomplete="username"
+        aria-describedby="register-username-errors"
+        [attr.aria-invalid]="registerForm.login().touched() && registerForm.login().invalid()"
+        [formField]="registerForm.login"
+      />
+      <bwz-field-errors
+        id="register-username-errors"
+        [show]="registerForm.login().touched()"
+        [errors]="registerForm.login().errors()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="register-password">Password</label>
+      <input
+        id="register-password"
+        type="password"
+        autocomplete="new-password"
+        aria-describedby="register-password-errors"
+        [attr.aria-invalid]="registerForm.password().touched() && registerForm.password().invalid()"
+        [formField]="registerForm.password"
+      />
+      <bwz-field-errors
+        id="register-password-errors"
+        [show]="registerForm.password().touched()"
+        [errors]="registerForm.password().errors()"
+      />
+    </div>
+
+    <div role="alert" class="form-alert">
+      @if (errorMessage(); as message) {
+        <p class="alert alert-danger">{{ message }}</p>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="registerForm().submitting()">
+      {{ registerForm().submitting() ? 'Registering…' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="auth-switch">Already have an account? <a routerLink="/login">Login here</a></p>
+</section>
