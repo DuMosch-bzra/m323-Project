@@ -1,0 +1,22 @@
+<h1>Dashboard</h1>
+<p class="welcome">Welcome, {{ displayName() }}.</p>
+
+<section class="card" aria-labelledby="account-title">
+  <h2 id="account-title">My account</h2>
+  @if (account.hasValue()) {
+    <dl class="account-details">
+      <dt>Account number</dt>
+      <dd>{{ account.value().owner.bban }}</dd>
+      <dt>Balance</dt>
+      <dd>{{ account.value().balance | currency: 'CHF' }}</dd>
+    </dl>
+  } @else if (account.error()) {
+    <p class="alert alert-danger" role="alert">Your account details could not be loaded.</p>
+  } @else {
+    <p>Loading account…</p>
+  }
+</section>
+
+@if (account.hasValue()) {
+  <bwz-new-payment [account]="account.value()" (transferred)="onTransferred()" />
+}

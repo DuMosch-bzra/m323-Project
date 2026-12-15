@@ -1,0 +1,13 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+input[readonly] {
+  background: var(--color-surface-muted);
+}
+
+.btn {
+  align-self: flex-start;
+}
